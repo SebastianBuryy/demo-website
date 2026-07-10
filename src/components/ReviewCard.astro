@@ -1,0 +1,67 @@
+---
+interface Props {
+  quote: string;
+  source: string;
+}
+
+const { quote, source } = Astro.props;
+---
+
+<figure class="review-card">
+  <div class="stars" aria-label="Five star review">★★★★★</div>
+  <blockquote>
+    <p>“{quote}”</p>
+  </blockquote>
+  <figcaption>{source}</figcaption>
+</figure>
+
+<style>
+  .review-card {
+    background: var(--cream);
+    border: 1px solid var(--cream-deep);
+    border-top: 3px solid var(--brass);
+    border-radius: var(--radius);
+    padding: 1.75rem 1.5rem;
+    box-shadow: 0 6px 18px rgba(27, 33, 38, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .review-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(27, 33, 38, 0.14);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .review-card,
+    .review-card:hover {
+      transform: none;
+    }
+  }
+
+  .stars {
+    color: var(--brass);
+    letter-spacing: 0.2em;
+    font-size: 0.95rem;
+  }
+
+  blockquote {
+    margin: 0;
+    flex: 1;
+  }
+
+  blockquote p {
+    font-size: 1.02rem;
+    line-height: 1.55;
+  }
+
+  figcaption {
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--brick);
+  }
+</style>

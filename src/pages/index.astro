@@ -1,0 +1,1049 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import MenuBoard from '../components/MenuBoard.astro';
+import ReviewCard from '../components/ReviewCard.astro';
+import StickyCallBar from '../components/StickyCallBar.astro';
+import { menus } from '../data/menu';
+
+import exterior from '../assets/images/exterior.png';
+import familyTable from '../assets/images/restaurant-family-table.jpg';
+import sundayRoast from '../assets/images/sunday-roast.jpg';
+import niceBurger from '../assets/images/nice-burger.jpg';
+import chickenFillet from '../assets/images/chicken-fillet.jpg';
+import chickenWings from '../assets/images/chicken-wings.jpg';
+import sweetTreat from '../assets/images/sweet-treat.jpg';
+import restaurantInterior from '../assets/images/restaurant-interior.jpg';
+import mainArea from '../assets/images/main-area-restaurant-inside.jpg';
+import glassWine from '../assets/images/glass-wine-bar.png';
+import roadExterior from '../assets/images/outside-road-exterior.png';
+
+const galleryImages = [
+  { src: sundayRoast, alt: 'Roast beef dinner with mash, roast potatoes and vegetables' },
+  { src: restaurantInterior, alt: 'The restaurant dining room with dark wood tables and stained glass' },
+  { src: niceBurger, alt: 'The Lisgrey House burger with chips' },
+  { src: mainArea, alt: 'The main lounge with tartan chairs, oak bar and chandeliers' },
+  { src: chickenWings, alt: 'Crispy chicken wings starter' },
+  { src: familyTable, alt: 'A round family table set for a celebration' },
+  { src: chickenFillet, alt: 'Grilled chicken fillet with sauce and vegetables' },
+  { src: glassWine, alt: 'A glass of wine at the bar' },
+  { src: sweetTreat, alt: 'A dessert from the sweet menu' },
+];
+
+const reviews = [
+  {
+    quote:
+      'The steak came out sizzling on the slate and it was cooked exactly right. Portions are huge, nobody leaves hungry.',
+    source: 'Tripadvisor review',
+  },
+  {
+    quote:
+      'Perfect stop on the drive from Dublin to Cavan. Easy parking, quick friendly service, and the cod and chips was spot on.',
+    source: 'Tripadvisor review',
+  },
+  {
+    quote:
+      'We had three generations at the table for my mother’s birthday and the staff couldn’t have been nicer. The sticky toffee pudding is a must.',
+    source: 'Tripadvisor review',
+  },
+];
+---
+
+<Layout
+  title="Lisgrey House Bar & Restaurant | Steakhouse in Virginia, Co. Cavan"
+  description="Family-run steakhouse and bar on the N3 Dublin–Cavan road since 1979. Steaks served sizzling on hot slates, lunch daily 12–4pm, à la carte 4:30–9:30pm. Call (049) 854 7161 to book."
+>
+  <a class="skip-link" href="#story">Skip to content</a>
+  <Header />
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-eyebrow" data-hero>Lisgrey Cross · Virginia · Co. Cavan</p>
+          <h1 data-hero>
+            Steaks served sizzling<br class="wide-only" /> on hot slates
+          </h1>
+          <p class="hero-sub" data-hero>
+            Family-run on the N3 Dublin–Cavan road since 1979
+          </p>
+          <div class="hero-ctas" data-hero>
+            <a class="btn btn-brick" href="tel:+353498547161">Call to Book: (049) 854 7161</a>
+            <a class="btn btn-ghost" href="#menu">View Menu</a>
+          </div>
+        </div>
+        <div class="hero-frame" data-hero>
+          <div class="hero-window">
+            <Image
+              src={exterior}
+              alt="Lisgrey House at dusk, its windows glowing warm over the car park on the N3"
+              class="hero-img"
+              widths={[480, 800, 1100]}
+              sizes="(min-width: 900px) 40vw, 90vw"
+              loading="eager"
+              fetchpriority="high"
+              quality={80}
+            />
+          </div>
+          <p class="hero-plaque">Est. 1979</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Heritage ticker: the pub-sign strip -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        {[0, 1].map(() => (
+          <span class="ticker-run">
+            Est. 1979 <i>✦</i> Steaks on Hot Slates <i>✦</i> Family-Run for Three
+            Generations <i>✦</i> On the N3 at Lisgrey Cross <i>✦</i> Well-Poured
+            Pints <i>✦</i> Freshly Shaken Cocktails <i>✦</i>{' '}
+          </span>
+        ))}
+      </div>
+    </div>
+
+    <!-- Story -->
+    <section class="story" id="story">
+      <p class="ghost-year" aria-hidden="true">1979</p>
+      <div class="container story-grid">
+        <div class="story-photo" data-reveal>
+          <Image
+            src={familyTable}
+            alt="A round table set for a family gathering in the dining room"
+            widths={[400, 700, 1000]}
+            sizes="(min-width: 768px) 45vw, 100vw"
+          />
+          <p class="est-plaque">Est. 1979</p>
+        </div>
+        <div class="story-text" data-reveal>
+          <SectionHeader eyebrow="Our Story" title="Family-run since 1979" />
+          <p>
+            Lisgrey House has stood at Lisgrey Cross on the N3 between Dublin
+            and Cavan for over 45 years. It's the kind of place three
+            generations of the same family eat at: birthdays, communions, a feed
+            after the match, or a proper dinner on the road home. Steaks arrive
+            sizzling on hot slates, the portions are generous, the pints are
+            well poured, and you'll always find a parking space.
+          </p>
+        </div>
+      </div>
+      <div class="container">
+        <dl class="stats" data-reveal-group>
+          <div class="stat">
+            <dd><span data-count="45">45</span>+</dd>
+            <dt>years at Lisgrey Cross</dt>
+          </div>
+          <div class="stat">
+            <dd><span data-count="4.2" data-decimals="1">4.2</span><span class="stat-star">★</span></dd>
+            <dt>rating on Tripadvisor</dt>
+          </div>
+          <div class="stat">
+            <dd>#<span data-count="1">1</span> of 7</dd>
+            <dt>restaurants in Virginia</dt>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Menu -->
+    <section class="menu" id="menu">
+      <div class="container">
+        <div data-reveal>
+          <SectionHeader onSlate eyebrow="The Food" title="Our Menu" />
+          <nav class="menu-jump" aria-label="Menu sections">
+            {menus.map((menu) => (
+              <a href={`#menu-${menu.id}`}>{menu.title}</a>
+            ))}
+          </nav>
+        </div>
+        <div class="boards" data-reveal-group>
+          {menus.map((menu) => (
+            <MenuBoard menu={menu} />
+          ))}
+        </div>
+        <p class="menu-smallprint">
+          Sample menu for demonstration purposes; dishes and prices are
+          indicative. Please call <a href="tel:+353498547161">(049) 854 7161</a>
+          for today's menu.
+        </p>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="gallery" id="gallery">
+      <div class="container">
+        <div data-reveal>
+          <SectionHeader eyebrow="Have a Look Around" title="Gallery" />
+        </div>
+        <div class="gallery-grid" data-reveal-group>
+          {galleryImages.map((img, i) => (
+            <button
+              class="gallery-item"
+              type="button"
+              data-lightbox-index={i}
+              aria-label={`Enlarge photo: ${img.alt}`}
+            >
+              <Image
+                src={img.src}
+                alt={img.alt}
+                widths={[300, 500, 800]}
+                sizes="(min-width: 768px) 33vw, 50vw"
+              />
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <dialog class="lightbox" aria-label="Photo viewer">
+        <button class="lightbox-close" type="button" aria-label="Close photo viewer">×</button>
+        <button class="lightbox-prev" type="button" aria-label="Previous photo">‹</button>
+        <div class="lightbox-stage">
+          {galleryImages.map((img, i) => (
+            <figure class="lightbox-slide" data-slide={i} hidden>
+              <Image src={img.src} alt={img.alt} widths={[800, 1200]} sizes="90vw" />
+              <figcaption>{img.alt}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <button class="lightbox-next" type="button" aria-label="Next photo">›</button>
+      </dialog>
+    </section>
+
+    <!-- Reviews -->
+    <section class="reviews" id="reviews">
+      <div class="container">
+        <div data-reveal>
+          <SectionHeader
+            eyebrow="What People Say"
+            title="The talk of the N3"
+          />
+        </div>
+        <div class="reviews-grid" data-reveal-group>
+          {reviews.map((review) => (
+            <ReviewCard quote={review.quote} source={review.source} />
+          ))}
+        </div>
+        <p class="reviews-link">
+          <a
+            href="https://www.tripadvisor.ie/Search?q=Lisgrey%20House%20Virginia"
+            rel="noopener"
+          >Read more reviews on Tripadvisor →</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- Find us -->
+    <section class="find-us" id="find-us">
+      <div class="container">
+        <div data-reveal>
+          <SectionHeader eyebrow="Find Us" title="On the N3, with plenty of free parking" />
+        </div>
+        <div class="find-grid">
+          <div class="find-details" data-reveal>
+            <div class="n3-callout">
+              <p>
+                <strong>Right on the N3 Dublin–Cavan road</strong> at Lisgrey
+                Cross, Virginia. Pull in, park for free, and eat well.
+              </p>
+            </div>
+
+            <table class="hours-table">
+              <caption class="visually-hidden">Opening hours</caption>
+              <tbody>
+                <tr>
+                  <th scope="row">Lunch</th>
+                  <td>Daily, 12:00pm – 4:00pm</td>
+                </tr>
+                <tr>
+                  <th scope="row">À la Carte</th>
+                  <td>Daily, 4:30pm – 9:30pm</td>
+                </tr>
+                <tr>
+                  <th scope="row">Bar</th>
+                  <td>Mon–Sat from 10am · Sun from 12pm</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <ul class="contact-list">
+              <li>
+                <span class="contact-label">Phone</span>
+                <a href="tel:+353498547161">(049) 854 7161</a>
+              </li>
+              <li>
+                <span class="contact-label">Email</span>
+                <a href="mailto:lisgreyhouse@gmail.com">lisgreyhouse@gmail.com</a>
+              </li>
+              <li>
+                <span class="contact-label">Address</span>
+                <span>Lisgrey Cross, Virginia, Co. Cavan</span>
+              </li>
+            </ul>
+
+            <Image
+              src={roadExterior}
+              alt="Lisgrey House seen from the N3 road"
+              class="road-photo"
+              widths={[400, 700, 1000]}
+              sizes="(min-width: 900px) 40vw, 100vw"
+            />
+          </div>
+
+          <div class="map-wrap" data-reveal>
+            <iframe
+              src="https://www.google.com/maps?q=Lisgrey+House+Virginia+Cavan&output=embed"
+              title="Map showing Lisgrey House, Virginia, Co. Cavan"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+  <StickyCallBar />
+</Layout>
+
+<script>
+  import { animate, inView, stagger } from 'motion';
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rise = [0.22, 0.8, 0.3, 1] as const;
+
+  /* ---------- Lightbox: plain <dialog>, animated with Motion ---------- */
+  const dialog = document.querySelector('.lightbox') as HTMLDialogElement;
+  const slides = [...dialog.querySelectorAll<HTMLElement>('.lightbox-slide')];
+  let current = 0;
+
+  function show(index: number) {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      slide.hidden = i !== current;
+    });
+    if (!reduced) {
+      animate(slides[current], { opacity: [0, 1], scale: [0.97, 1] }, { duration: 0.25, ease: 'easeOut' });
+    }
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('.gallery-item').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      show(Number(btn.dataset.lightboxIndex));
+      dialog.showModal();
+    });
+  });
+
+  dialog.querySelector('.lightbox-close')!.addEventListener('click', () => dialog.close());
+  dialog.querySelector('.lightbox-prev')!.addEventListener('click', () => show(current - 1));
+  dialog.querySelector('.lightbox-next')!.addEventListener('click', () => show(current + 1));
+
+  dialog.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(current - 1);
+    if (e.key === 'ArrowRight') show(current + 1);
+  });
+
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+
+  /* ---------- Motion choreography ---------- */
+  if (!reduced) {
+    // Hero: one orchestrated entrance. Slow settle on the photo,
+    // staggered rise on the text.
+    animate('.hero-img', { scale: [1.07, 1] }, { duration: 2.4, ease: rise });
+    animate(
+      '[data-hero]',
+      { opacity: [0, 1], y: [26, 0] },
+      { delay: stagger(0.11, { startDelay: 0.1 }), duration: 0.8, ease: rise }
+    );
+
+    // Scroll reveals: single elements rise into place.
+    document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
+      el.style.opacity = '0';
+      inView(
+        el,
+        () => {
+          animate(el, { opacity: [0, 1], y: [26, 0] }, { duration: 0.7, ease: rise });
+        },
+        { amount: 0.2 }
+      );
+    });
+
+    // Grouped reveals: children stagger in (gallery tiles, boards, cards, stats).
+    document.querySelectorAll<HTMLElement>('[data-reveal-group]').forEach((group) => {
+      const items = [...group.children] as HTMLElement[];
+      items.forEach((item) => (item.style.opacity = '0'));
+      inView(
+        group,
+        () => {
+          animate(
+            items,
+            { opacity: [0, 1], y: [22, 0] },
+            { delay: stagger(0.08), duration: 0.6, ease: rise }
+          );
+        },
+        { amount: 0.15 }
+      );
+    });
+
+    // Counters: the story stats count up when they enter view.
+    document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
+      const target = parseFloat(el.dataset.count!);
+      const decimals = Number(el.dataset.decimals ?? 0);
+      inView(
+        el,
+        () => {
+          animate(0, target, {
+            duration: 1.4,
+            ease: [0.16, 1, 0.3, 1],
+            onUpdate: (v) => {
+              el.textContent = v.toFixed(decimals);
+            },
+          });
+        },
+        { amount: 0.6 }
+      );
+    });
+  }
+</script>
+
+<style>
+  .skip-link {
+    position: absolute;
+    top: -100%;
+    left: 1rem;
+    z-index: 100;
+    background: var(--brass);
+    color: var(--char);
+    font-weight: 700;
+    padding: 0.6rem 1rem;
+    border-radius: 0 0 var(--radius) var(--radius);
+  }
+
+  .skip-link:focus-visible {
+    top: 0;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  section {
+    padding-block: clamp(3.5rem, 8vw, 6rem);
+  }
+
+  /* ---------- Hero ---------- */
+  /* Dark-roast ground with a faint grain; the photo hangs in an arched
+     brass frame like the mirrors and stained glass in the lounge. */
+  .hero {
+    position: relative;
+    background:
+      radial-gradient(110% 70% at 50% 0%, rgba(199, 154, 75, 0.1), transparent 60%),
+      repeating-linear-gradient(
+        0deg,
+        rgba(243, 237, 225, 0.014) 0 2px,
+        transparent 2px 7px
+      ),
+      linear-gradient(165deg, #2e2118 0%, var(--espresso) 55%, #191008 100%);
+    padding-block: clamp(3rem, 7vw, 5rem) clamp(3.5rem, 8vw, 5.5rem);
+    overflow: hidden;
+  }
+
+  /* Soft brass lamp-glow behind the frame */
+  .hero::before {
+    content: '';
+    position: absolute;
+    right: -10%;
+    top: 15%;
+    width: 40rem;
+    height: 40rem;
+    background: radial-gradient(circle, rgba(199, 154, 75, 0.12), transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-grid {
+    position: relative;
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .hero-copy {
+    text-align: center;
+    color: var(--cream);
+  }
+
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--brass-soft);
+    border-block: 1px solid rgba(199, 154, 75, 0.45);
+    padding: 0.35rem 0.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+  h1 {
+    font-size: clamp(2.2rem, 6vw, 3.7rem);
+    color: var(--cream);
+    margin-inline: auto;
+    max-width: 22ch;
+  }
+
+  .hero-sub {
+    font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+    margin: 1.25rem auto 0;
+    max-width: 40ch;
+    color: rgba(243, 237, 225, 0.85);
+  }
+
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .hero-frame {
+    position: relative;
+    justify-self: center;
+    width: min(100%, 24rem);
+    padding: 0.7rem;
+    border: 1px solid rgba(199, 154, 75, 0.55);
+    border-radius: 999px 999px 16px 16px;
+    background: linear-gradient(180deg, rgba(199, 154, 75, 0.12), rgba(199, 154, 75, 0.03));
+    box-shadow:
+      0 30px 70px rgba(10, 7, 4, 0.55),
+      inset 0 1px 0 rgba(226, 194, 133, 0.25);
+  }
+
+  .hero-window {
+    overflow: hidden;
+    border-radius: 999px 999px 10px 10px;
+    border: 3px solid rgba(199, 154, 75, 0.75);
+    aspect-ratio: 4 / 5;
+  }
+
+  .hero-window :global(.hero-img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 62% 60%;
+  }
+
+  .hero-plaque {
+    position: absolute;
+    bottom: -0.9rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--brass);
+    color: var(--char);
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    letter-spacing: 0.06em;
+    padding: 0.4rem 1.1rem;
+    border-radius: 3px;
+    box-shadow: 0 4px 14px rgba(10, 7, 4, 0.5);
+    white-space: nowrap;
+  }
+
+  .wide-only {
+    display: none;
+  }
+
+  /* ---------- Heritage ticker ---------- */
+  .ticker {
+    overflow: hidden;
+    background: var(--walnut);
+    border-block: 1px solid rgba(199, 154, 75, 0.4);
+    padding-block: 0.7rem;
+  }
+
+  .ticker-track {
+    display: flex;
+    width: max-content;
+    animation: ticker-scroll 38s linear infinite;
+  }
+
+  .ticker:hover .ticker-track {
+    animation-play-state: paused;
+  }
+
+  .ticker-run {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--brass-soft);
+    white-space: nowrap;
+    padding-right: 0.5rem;
+  }
+
+  .ticker-run i {
+    font-style: normal;
+    color: var(--brick-bright);
+    padding-inline: 0.75rem;
+  }
+
+  @keyframes ticker-scroll {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ticker-track {
+      animation: none;
+    }
+  }
+
+  /* ---------- Story ---------- */
+  .story {
+    position: relative;
+    background: linear-gradient(180deg, var(--latte) 0%, var(--cream) 100%);
+    overflow: hidden;
+  }
+
+  .ghost-year {
+    position: absolute;
+    top: -1.5rem;
+    right: -1rem;
+    font-family: var(--font-display);
+    font-size: clamp(8rem, 22vw, 19rem);
+    line-height: 1;
+    color: rgba(154, 107, 63, 0.09);
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .stats {
+    display: grid;
+    gap: 1.5rem;
+    margin: 3.5rem 0 0;
+    padding: 2rem 1.5rem;
+    background: var(--slate);
+    border-radius: 10px;
+    box-shadow: 0 12px 30px rgba(27, 33, 38, 0.25);
+    text-align: center;
+  }
+
+  .stat dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 6vw, 3rem);
+    color: var(--brass-soft);
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat-star {
+    font-size: 0.6em;
+    vertical-align: 0.35em;
+    padding-left: 0.15em;
+    color: var(--brass);
+  }
+
+  .stat dt {
+    margin-top: 0.35rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(243, 237, 225, 0.7);
+  }
+
+  .story-grid {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .story-photo {
+    position: relative;
+  }
+
+  .story-photo img {
+    border-radius: 10px;
+    box-shadow: 0 14px 34px rgba(27, 33, 38, 0.22);
+  }
+
+  .est-plaque {
+    position: absolute;
+    bottom: -0.9rem;
+    right: 1.25rem;
+    background: var(--brass);
+    color: var(--char);
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    letter-spacing: 0.06em;
+    padding: 0.45rem 1rem;
+    border-radius: 3px;
+    box-shadow: 0 4px 12px rgba(27, 33, 38, 0.3);
+  }
+
+  .story-text :global(.section-header) {
+    text-align: left;
+    margin-bottom: 1.25rem;
+  }
+
+  .story-text p {
+    max-width: var(--measure);
+    font-size: 1.1rem;
+  }
+
+  /* ---------- Menu ---------- */
+  .menu {
+    background:
+      radial-gradient(90% 60% at 50% 0%, rgba(199, 154, 75, 0.06), transparent),
+      var(--char);
+  }
+
+  .menu-jump {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    margin: -1rem 0 2.5rem;
+  }
+
+  .menu-jump a {
+    color: var(--brass-soft);
+    font-weight: 700;
+    text-decoration: none;
+    border: 1.5px solid rgba(199, 154, 75, 0.5);
+    border-radius: 999px;
+    padding: 0.5rem 1.4rem;
+    font-size: 0.95rem;
+  }
+
+  .menu-jump a:hover {
+    background: rgba(199, 154, 75, 0.12);
+  }
+
+  .boards {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .menu-smallprint {
+    text-align: center;
+    font-size: 0.82rem;
+    color: rgba(243, 237, 225, 0.55);
+    margin-top: 2rem;
+  }
+
+  .menu-smallprint a {
+    color: var(--brass-soft);
+  }
+
+  /* ---------- Gallery ---------- */
+  .gallery {
+    background: var(--cream);
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-flow: dense;
+    gap: 0.6rem;
+  }
+
+  .gallery-item {
+    padding: 0;
+    border: 0;
+    background: var(--slate);
+    border-radius: var(--radius);
+    overflow: hidden;
+    cursor: zoom-in;
+    aspect-ratio: 4 / 3;
+    position: relative;
+  }
+
+  /* Brass frame that draws attention on hover */
+  .gallery-item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 2px solid transparent;
+    border-radius: var(--radius);
+    transition: border-color 0.25s ease;
+    pointer-events: none;
+  }
+
+  .gallery-item:hover::after {
+    border-color: var(--brass);
+  }
+
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease, opacity 0.35s ease;
+  }
+
+  .gallery-item:hover img {
+    transform: scale(1.04);
+    opacity: 0.92;
+  }
+
+  .lightbox {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    max-width: min(92vw, 64rem);
+    width: 100%;
+  }
+
+  .lightbox::backdrop {
+    background: rgba(27, 33, 38, 0.92);
+  }
+
+  .lightbox-slide {
+    margin: 0;
+  }
+
+  .lightbox-slide img {
+    width: 100%;
+    max-height: 78vh;
+    object-fit: contain;
+    border-radius: var(--radius);
+  }
+
+  .lightbox-slide figcaption {
+    color: var(--cream);
+    text-align: center;
+    font-size: 0.9rem;
+    margin-top: 0.75rem;
+  }
+
+  .lightbox-close,
+  .lightbox-prev,
+  .lightbox-next {
+    position: fixed;
+    z-index: 5;
+    background: rgba(243, 237, 225, 0.12);
+    color: var(--cream);
+    border: 1px solid rgba(243, 237, 225, 0.3);
+    border-radius: 999px;
+    width: 2.75rem;
+    height: 2.75rem;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+
+  .lightbox-close {
+    top: 1rem;
+    right: 1rem;
+  }
+
+  .lightbox-prev {
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .lightbox-next {
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .lightbox-close:hover,
+  .lightbox-prev:hover,
+  .lightbox-next:hover {
+    background: rgba(199, 154, 75, 0.35);
+  }
+
+  /* ---------- Reviews ---------- */
+  .reviews {
+    background:
+      radial-gradient(90% 70% at 50% 100%, rgba(154, 107, 63, 0.14), transparent),
+      var(--toffee);
+  }
+
+  .reviews-grid {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .reviews-link {
+    text-align: center;
+    margin-top: 2rem;
+    font-weight: 700;
+  }
+
+  .reviews-link a {
+    color: var(--brick);
+    text-decoration-color: rgba(122, 54, 42, 0.4);
+  }
+
+  /* ---------- Find us ---------- */
+  .find-us {
+    background: linear-gradient(180deg, var(--cream) 0%, var(--latte) 100%);
+  }
+
+  .find-grid {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .n3-callout {
+    background: var(--slate);
+    color: var(--chalk);
+    border-left: 4px solid var(--brass);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.25rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .hours-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.75rem;
+  }
+
+  .hours-table th,
+  .hours-table td {
+    text-align: left;
+    padding: 0.7rem 0.25rem;
+    border-bottom: 1px solid var(--cream-deep);
+  }
+
+  .hours-table th {
+    color: var(--brick);
+    font-size: 0.85rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    padding-right: 1.5rem;
+  }
+
+  .contact-list {
+    list-style: none;
+    margin: 0 0 1.75rem;
+    padding: 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .contact-list li {
+    display: flex;
+    gap: 1rem;
+    align-items: baseline;
+  }
+
+  .contact-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--oak);
+    min-width: 4.5rem;
+  }
+
+  .contact-list a {
+    font-weight: 700;
+    color: var(--brick);
+  }
+
+  .find-details :global(.road-photo) {
+    border-radius: var(--radius);
+    box-shadow: 0 10px 26px rgba(27, 33, 38, 0.18);
+  }
+
+  .map-wrap {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 26px rgba(27, 33, 38, 0.18);
+    min-height: 20rem;
+  }
+
+  .map-wrap iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 20rem;
+    border: 0;
+    display: block;
+  }
+
+  /* ---------- Breakpoints ---------- */
+  @media (min-width: 768px) {
+    .wide-only {
+      display: inline;
+    }
+
+    .story-grid {
+      grid-template-columns: 5fr 6fr;
+    }
+
+    .gallery-grid {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.9rem;
+    }
+
+    /* Editorial masonry: the lead photo runs 2x2 */
+    .gallery-item:first-child {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+
+    .reviews-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .boards {
+      gap: 3rem;
+    }
+
+    .stats {
+      grid-template-columns: repeat(3, 1fr);
+      padding: 2.5rem 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .boards {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+      gap: 2rem;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .hero-grid {
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 4rem;
+    }
+
+    .hero-frame {
+      width: min(100%, 26rem);
+    }
+
+    .find-grid {
+      grid-template-columns: 5fr 6fr;
+      align-items: start;
+    }
+
+    .map-wrap {
+      position: sticky;
+      top: 5.5rem;
+      height: 34rem;
+    }
+  }
+</style>

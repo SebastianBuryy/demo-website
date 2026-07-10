@@ -1,0 +1,47 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  onSlate?: boolean;
+  id?: string;
+}
+
+const { eyebrow, title, onSlate = false, id } = Astro.props;
+---
+
+<header class:list={['section-header', { 'on-slate': onSlate }]} id={id}>
+  <p class="eyebrow">{eyebrow}</p>
+  <h2>{title}</h2>
+</header>
+
+<style>
+  .section-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--brick);
+    border-block: 1px solid currentColor;
+    padding: 0.3rem 0.2rem;
+    margin-bottom: 1rem;
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
+    color: var(--ink);
+  }
+
+  .on-slate .eyebrow {
+    color: var(--brass);
+  }
+
+  .on-slate h2 {
+    color: var(--chalk);
+  }
+</style>

@@ -1,0 +1,51 @@
+---
+// Fixed call-to-book bar, mobile only. The single most important action
+// on the site is a phone call from someone deciding where to eat.
+---
+
+<div class="call-bar">
+  <a href="tel:+353498547161" class="call-link">
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+      <path
+        d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"
+      ></path>
+    </svg>
+    Call to Book: (049) 854 7161
+  </a>
+</div>
+
+<style>
+  .call-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 60;
+    padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom));
+    background: rgba(27, 33, 38, 0.96);
+    border-top: 1px solid rgba(199, 154, 75, 0.3);
+  }
+
+  .call-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    background: var(--brick);
+    color: var(--cream);
+    font-weight: 700;
+    text-decoration: none;
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius);
+  }
+
+  .call-link:active {
+    background: var(--brick-bright);
+  }
+
+  @media (min-width: 768px) {
+    .call-bar {
+      display: none;
+    }
+  }
+</style>

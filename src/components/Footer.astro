@@ -1,0 +1,139 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="tartan" aria-hidden="true"></div>
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <p class="footer-name">Lisgrey House</p>
+      <p class="footer-sub">Bar &amp; Restaurant · Est. 1979</p>
+      <p class="footer-address">
+        Lisgrey Cross, Virginia, Co. Cavan<br />
+        On the N3 Dublin–Cavan road
+      </p>
+    </div>
+
+    <div>
+      <p class="footer-heading">Hours</p>
+      <ul class="footer-list">
+        <li>Lunch: daily 12:00pm – 4:00pm</li>
+        <li>À la Carte: daily 4:30pm – 9:30pm</li>
+        <li>Bar: Mon–Sat from 10am, Sun from 12pm</li>
+      </ul>
+    </div>
+
+    <div>
+      <p class="footer-heading">Get in Touch</p>
+      <ul class="footer-list">
+        <li><a href="tel:+353498547161">(049) 854 7161</a></li>
+        <li><a href="mailto:lisgreyhouse@gmail.com">lisgreyhouse@gmail.com</a></li>
+        <li>
+          <a href="https://www.facebook.com/search/top?q=lisgrey%20house" rel="noopener">
+            Find us on Facebook
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>© {year} Lisgrey House Bar &amp; Restaurant</p>
+    <p class="credit">Website by [Your Studio Name]</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--char);
+    color: rgba(243, 237, 225, 0.8);
+    padding: 0 0 5.5rem; /* extra bottom room for the sticky call bar on mobile */
+    font-size: 0.95rem;
+  }
+
+  /* A nod to the tartan chairs in the lounge */
+  .tartan {
+    height: 10px;
+    margin-bottom: 3rem;
+    background:
+      repeating-linear-gradient(
+        90deg,
+        rgba(199, 154, 75, 0.85) 0 2px,
+        transparent 2px 26px
+      ),
+      repeating-linear-gradient(
+        0deg,
+        rgba(243, 237, 225, 0.22) 0 1px,
+        transparent 1px 5px
+      ),
+      repeating-linear-gradient(90deg, #46555f 0 13px, #39454d 13px 26px);
+  }
+
+  .footer-grid {
+    display: grid;
+    gap: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(199, 154, 75, 0.2);
+  }
+
+  .footer-name {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    color: var(--cream);
+  }
+
+  .footer-sub {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin: 0.25rem 0 1rem;
+  }
+
+  .footer-heading {
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    color: var(--brass);
+    margin-bottom: 0.75rem;
+  }
+
+  .footer-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .footer-list a {
+    color: inherit;
+    text-decoration-color: rgba(199, 154, 75, 0.5);
+  }
+
+  .footer-list a:hover {
+    color: var(--brass-soft);
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-top: 1.5rem;
+    font-size: 0.82rem;
+    color: rgba(243, 237, 225, 0.55);
+  }
+
+  @media (min-width: 768px) {
+    .footer-grid {
+      grid-template-columns: 1.4fr 1fr 1fr;
+    }
+
+    .site-footer {
+      padding-bottom: 3rem;
+    }
+  }
+</style>
