@@ -25,3 +25,8 @@ pnpm-debug.log*
 
 # images
 /src/assets/images
+
+# ignore all markdown files
+*.md
+# keep README.md
+!README.md
