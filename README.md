@@ -19,12 +19,12 @@ npm run preview   # preview the production build locally
 Connect the repo in the Cloudflare dashboard (Workers & Pages → Create → Pages)
 and use these build settings:
 
-| Setting              | Value           |
-| -------------------- | --------------- |
-| Framework preset     | Astro           |
-| Build command        | `npm run build` |
-| Build output directory | `dist`        |
-| Node version         | `22` (set env var `NODE_VERSION=22`) |
+| Setting                | Value                                |
+| ---------------------- | ------------------------------------ |
+| Framework preset       | Astro                                |
+| Build command          | `npm run build`                      |
+| Build output directory | `dist`                               |
+| Node version           | `22` (set env var `NODE_VERSION=22`) |
 
 No adapter is needed: the site is fully static.
 
@@ -38,12 +38,3 @@ Open Graph tags and JSON-LD use the real URL.
 - **Photos:** live in `src/assets/images/` and are imported by `src/pages/index.astro`, which
   passes them through Astro's `<Image />` component for responsive sizes,
   webp conversion and lazy loading at build time.
-- **Hero photo:** currently the dusk exterior shot. If a photo of a steak
-  sizzling on a slate becomes available, swap the `exterior` import in the hero
-  section of `src/pages/index.astro`. No layout changes are needed.
-- **Footer credit:** replace `[Your Studio Name]` in `src/components/Footer.astro`.
-- **Facebook link:** in `src/components/Footer.astro`, currently a Facebook search
-  link; replace with the real page URL.
-
-Note: the menu is marked on-page as a sample menu. Dishes and prices are
-indicative until the owners supply the real menu.

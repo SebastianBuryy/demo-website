@@ -1,93 +1,129 @@
 ---
-import { Image } from 'astro:assets';
-import Layout from '../layouts/Layout.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import SectionHeader from '../components/SectionHeader.astro';
-import MenuBoard from '../components/MenuBoard.astro';
-import ReviewCard from '../components/ReviewCard.astro';
-import StickyCallBar from '../components/StickyCallBar.astro';
-import { menus } from '../data/menu';
+import { Image } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import SectionHeader from "../components/SectionHeader.astro";
+import MenuBoard from "../components/MenuBoard.astro";
+import ReviewCard from "../components/ReviewCard.astro";
+import StickyCallBar from "../components/StickyCallBar.astro";
+import { menus } from "../data/menu";
 
-import exterior from '../assets/images/exterior.png';
-import familyTable from '../assets/images/restaurant-family-table.jpg';
-import sundayRoast from '../assets/images/sunday-roast.jpg';
-import niceBurger from '../assets/images/nice-burger.jpg';
-import chickenFillet from '../assets/images/chicken-fillet.jpg';
-import chickenWings from '../assets/images/chicken-wings.jpg';
-import sweetTreat from '../assets/images/sweet-treat.jpg';
-import restaurantInterior from '../assets/images/restaurant-interior.jpg';
-import mainArea from '../assets/images/main-area-restaurant-inside.jpg';
-import glassWine from '../assets/images/glass-wine-bar.png';
-import roadExterior from '../assets/images/outside-road-exterior.png';
+import exterior from "../assets/images/exterior.png";
+import familyTable from "../assets/images/restaurant-family-table.jpg";
+import steakFire from "../assets/images/steak-fire.jpg";
+import niceBurger from "../assets/images/nice-burger.jpg";
+import chickenFillet from "../assets/images/chicken-fillet.jpg";
+import chickenWings from "../assets/images/chicken-wings.jpg";
+import sweetTreat from "../assets/images/sweet-treat.jpg";
+import restaurantInterior from "../assets/images/restaurant-interior.jpg";
+import mainArea from "../assets/images/main-area-restaurant-inside.jpg";
+import glassWine from "../assets/images/glass-wine-bar.png";
+import roadExterior from "../assets/images/outside-road-exterior.png";
 
 const galleryImages = [
-  { src: sundayRoast, alt: 'Roast beef dinner with mash, roast potatoes and vegetables' },
-  { src: restaurantInterior, alt: 'The restaurant dining room with dark wood tables and stained glass' },
-  { src: niceBurger, alt: 'The Lisgrey House burger with chips' },
-  { src: mainArea, alt: 'The main lounge with tartan chairs, oak bar and chandeliers' },
-  { src: chickenWings, alt: 'Crispy chicken wings starter' },
-  { src: familyTable, alt: 'A round family table set for a celebration' },
-  { src: chickenFillet, alt: 'Grilled chicken fillet with sauce and vegetables' },
-  { src: glassWine, alt: 'A glass of wine at the bar' },
-  { src: sweetTreat, alt: 'A dessert from the sweet menu' },
+  { src: steakFire, alt: "A steak served sizzling on a hot slate" },
+  {
+    src: restaurantInterior,
+    alt: "The restaurant dining room with dark wood tables and stained glass",
+  },
+  { src: niceBurger, alt: "The Lisgrey House burger with chips" },
+  {
+    src: mainArea,
+    alt: "The main lounge with tartan chairs, oak bar and chandeliers",
+  },
+  { src: chickenWings, alt: "Crispy chicken wings starter" },
+  { src: familyTable, alt: "A round family table set for a celebration" },
+  {
+    src: chickenFillet,
+    alt: "Grilled chicken fillet with sauce and vegetables",
+  },
+  { src: glassWine, alt: "A glass of wine at the bar" },
+  { src: sweetTreat, alt: "A dessert from the sweet menu" },
 ];
 
 const reviews = [
   {
     quote:
-      'The steak came out sizzling on the slate and it was cooked exactly right. Portions are huge, nobody leaves hungry.',
-    source: 'Tripadvisor review',
+      "We were on our way back from an appointment in Dublin and we called in here for dinner. Staff were so nice and friendly. Food was just beautiful. My son said it's the best curry he ever had. Nice to go in somewhere so welcoming 😊",
+    source: "Sinead H, September 2025",
   },
   {
     quote:
-      'Perfect stop on the drive from Dublin to Cavan. Easy parking, quick friendly service, and the cod and chips was spot on.',
-    source: 'Tripadvisor review',
+      "We went here with a group of 30 special needs adults. Staff were so welcoming and accommodating. They even printed a smaller menu for us, so that the group could select their own food easily. The food was delicious and service was fast and efficient. The location is ideal for a stopover, - right on the N3. I highly recommend this restaurant.",
+    source: "Jem C, May 2025",
   },
   {
     quote:
-      'We had three generations at the table for my mother’s birthday and the staff couldn’t have been nicer. The sticky toffee pudding is a must.',
-    source: 'Tripadvisor review',
+      "Had a fantastic experience in Lisgrey on April 24th. Was passing and decided to try it. Prompt, friendly, efficient are the only way to describe it. A great team of girls, all busy, but most pleasant. Food was super, and excellent value. Will definitely make a return.",
+    source: "Grace, April 2025",
   },
 ];
 ---
 
 <Layout
   title="Lisgrey House Bar & Restaurant | Steakhouse in Virginia, Co. Cavan"
-  description="Family-run steakhouse and bar on the N3 Dublin–Cavan road since 1979. Steaks served sizzling on hot slates, lunch daily 12–4pm, à la carte 4:30–9:30pm. Call (049) 854 7161 to book."
+  description="Family-run steakhouse and bar on the N3 Dublin–Cavan road since 1979. Steak on the stone, lunch daily from 12.30pm, à la carte until 10pm. Call (049) 854 7161 to book."
 >
   <a class="skip-link" href="#story">Skip to content</a>
   <Header />
 
   <main id="top">
-    <!-- Hero -->
+    <!-- Hero: layered 2.5D scene. The building glows faintly in the backdrop,
+         the hot slate floats in front with steam and embers rising off it,
+         and each layer moves at its own depth as the page scrolls. -->
     <section class="hero">
+      <div class="hero-backdrop" aria-hidden="true">
+        <Image
+          src={exterior}
+          alt="Exterior image of Lisgrey House at dusk, with the building glowing faintly in the background"
+          class="hero-backdrop-img"
+          widths={[800, 1400]}
+          sizes="100vw"
+          loading="eager"
+          quality={60}
+        />
+      </div>
+
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="hero-eyebrow" data-hero>Lisgrey Cross · Virginia · Co. Cavan</p>
-          <h1 data-hero>
-            Steaks served sizzling<br class="wide-only" /> on hot slates
-          </h1>
+          <p class="hero-eyebrow" data-hero>Lisgrey · Virginia · Co. Cavan</p>
+          <h1 data-hero>Traditional, home-style food</h1>
           <p class="hero-sub" data-hero>
-            Family-run on the N3 Dublin–Cavan road since 1979
+            Friendly family-run establishment on the N3 Dublin–Cavan road
           </p>
           <div class="hero-ctas" data-hero>
-            <a class="btn btn-brick" href="tel:+353498547161">Call to Book: (049) 854 7161</a>
+            <a class="btn btn-brick" href="tel:+353498547161"
+              >Call to Book: (049) 854 7161</a
+            >
             <a class="btn btn-ghost" href="#menu">View Menu</a>
           </div>
         </div>
-        <div class="hero-frame" data-hero>
-          <div class="hero-window">
-            <Image
-              src={exterior}
-              alt="Lisgrey House at dusk, its windows glowing warm over the car park on the N3"
-              class="hero-img"
-              widths={[480, 800, 1100]}
-              sizes="(min-width: 900px) 40vw, 90vw"
-              loading="eager"
-              fetchpriority="high"
-              quality={80}
-            />
+
+        <div class="hero-scene">
+          <div class="hero-heat" aria-hidden="true"></div>
+          <div class="slate-tilt">
+            <div class="slate-disc" data-slate>
+              <Image
+                src={steakFire}
+                alt="A steak served sizzling on a hot slate"
+                class="slate-dish"
+                widths={[480, 700, 960]}
+                sizes="(min-width: 900px) 26rem, 80vw"
+                loading="eager"
+                fetchpriority="high"
+                quality={80}
+              />
+              <span class="slate-rim" aria-hidden="true"></span>
+            </div>
+            <div class="hero-steam" aria-hidden="true">
+              <span class="hero-wisp"></span>
+              <span class="hero-wisp"></span>
+              <span class="hero-wisp"></span>
+            </div>
+            <div class="hero-embers" aria-hidden="true">
+              {Array.from({ length: 8 }).map(() => <span class="hero-ember" />)}
+            </div>
           </div>
           <p class="hero-plaque">Est. 1979</p>
         </div>
@@ -97,13 +133,15 @@ const reviews = [
     <!-- Heritage ticker: the pub-sign strip -->
     <div class="ticker" aria-hidden="true">
       <div class="ticker-track">
-        {[0, 1].map(() => (
-          <span class="ticker-run">
-            Est. 1979 <i>✦</i> Steaks on Hot Slates <i>✦</i> Family-Run for Three
-            Generations <i>✦</i> On the N3 at Lisgrey Cross <i>✦</i> Well-Poured
-            Pints <i>✦</i> Freshly Shaken Cocktails <i>✦</i>{' '}
-          </span>
-        ))}
+        {
+          [0, 1].map(() => (
+            <span class="ticker-run">
+              Est. 1979 <i>✦</i> Steak on a Hot Stone <i>✦</i> Family-Run for
+              Three Generations <i>✦</i> On the N3 Road <i>✦</i> Well-Poured
+              Pints <i>✦</i> Freshly Shaken Cocktails <i>✦</i>{" "}
+            </span>
+          ))
+        }
       </div>
     </div>
 
@@ -121,29 +159,46 @@ const reviews = [
           <p class="est-plaque">Est. 1979</p>
         </div>
         <div class="story-text" data-reveal>
-          <SectionHeader eyebrow="Our Story" title="Family-run since 1979" />
+          <SectionHeader eyebrow="Our Story" title="Family-run for 47+ years" />
           <p>
-            Lisgrey House has stood at Lisgrey Cross on the N3 between Dublin
-            and Cavan for over 45 years. It's the kind of place three
-            generations of the same family eat at: birthdays, communions, a feed
-            after the match, or a proper dinner on the road home. Steaks arrive
-            sizzling on hot slates, the portions are generous, the pints are
-            well poured, and you'll always find a parking space.
+            Our Steakhouse Bar, Lounge and Restaurant is a comfortable setting
+            to enjoy a relaxing and satisfying meal with friends and family or
+            that special someone.
+          </p>
+          <hr class="line-break" />
+          <p>
+            A favourite among locals, we provide a wide selection of food for
+            all occasions. We pride ourselves on our house steaks especially the
+            customer favourite, ‘Steak on the stone’. Our menu caters for every
+            type of taste bud including vegetarians and small children.
+          </p>
+          <hr class="line-break" />
+          <p>
+            We also hold small functions such as communions, confirmations,
+            birthday parties and anniversaries. All very welcome.
           </p>
         </div>
       </div>
       <div class="container">
         <dl class="stats" data-reveal-group>
           <div class="stat">
-            <dd><span data-count="45">45</span>+</dd>
-            <dt>years at Lisgrey Cross</dt>
+            <dd>
+              <span data-count="4.6" data-decimals="1">4.6</span><span
+                class="stat-star">★</span
+              >
+            </dd>
+            <dt>rating on Google</dt>
           </div>
           <div class="stat">
-            <dd><span data-count="4.2" data-decimals="1">4.2</span><span class="stat-star">★</span></dd>
+            <dd>
+              <span data-count="4.2" data-decimals="1">4.2</span><span
+                class="stat-star">★</span
+              >
+            </dd>
             <dt>rating on Tripadvisor</dt>
           </div>
           <div class="stat">
-            <dd>#<span data-count="1">1</span> of 7</dd>
+            <dd>#<span data-count="1">1</span> of 8</dd>
             <dt>restaurants in Virginia</dt>
           </div>
         </dl>
@@ -155,20 +210,30 @@ const reviews = [
       <div class="container">
         <div data-reveal>
           <SectionHeader onSlate eyebrow="The Food" title="Our Menu" />
-          <nav class="menu-jump" aria-label="Menu sections">
-            {menus.map((menu) => (
-              <a href={`#menu-${menu.id}`}>{menu.title}</a>
-            ))}
-          </nav>
+          <div class="menu-jump" role="tablist" aria-label="Menu sections">
+            {
+              menus.map((menu, i) => (
+                <button
+                  type="button"
+                  role="tab"
+                  id={`menu-tab-${menu.id}`}
+                  class="menu-tab"
+                  data-menu-tab={menu.id}
+                  aria-selected={i === 0 ? "true" : "false"}
+                  aria-controls={`menu-${menu.id}`}
+                >
+                  {menu.title}
+                </button>
+              ))
+            }
+          </div>
         </div>
-        <div class="boards" data-reveal-group>
-          {menus.map((menu) => (
-            <MenuBoard menu={menu} />
-          ))}
+        <div class="boards" data-reveal>
+          {menus.map((menu) => <MenuBoard menu={menu} />)}
         </div>
         <p class="menu-smallprint">
-          Sample menu for demonstration purposes; dishes and prices are
-          indicative. Please call <a href="tel:+353498547161">(049) 854 7161</a>
+          Dishes and prices are updated frequently and may be indicative. <br /> Please
+          call <a href="tel:+353498547161">(049) 854 7161 </a>
           for today's menu.
         </p>
       </div>
@@ -181,36 +246,53 @@ const reviews = [
           <SectionHeader eyebrow="Have a Look Around" title="Gallery" />
         </div>
         <div class="gallery-grid" data-reveal-group>
-          {galleryImages.map((img, i) => (
-            <button
-              class="gallery-item"
-              type="button"
-              data-lightbox-index={i}
-              aria-label={`Enlarge photo: ${img.alt}`}
-            >
-              <Image
-                src={img.src}
-                alt={img.alt}
-                widths={[300, 500, 800]}
-                sizes="(min-width: 768px) 33vw, 50vw"
-              />
-            </button>
-          ))}
+          {
+            galleryImages.map((img, i) => (
+              <button
+                class="gallery-item"
+                type="button"
+                data-lightbox-index={i}
+                aria-label={`Enlarge photo: ${img.alt}`}
+              >
+                <Image
+                  src={img.src}
+                  alt={img.alt}
+                  widths={[300, 500, 800]}
+                  sizes="(min-width: 768px) 33vw, 50vw"
+                />
+              </button>
+            ))
+          }
         </div>
       </div>
 
       <dialog class="lightbox" aria-label="Photo viewer">
-        <button class="lightbox-close" type="button" aria-label="Close photo viewer">×</button>
-        <button class="lightbox-prev" type="button" aria-label="Previous photo">‹</button>
+        <button
+          class="lightbox-close"
+          type="button"
+          aria-label="Close photo viewer">×</button
+        >
+        <button class="lightbox-prev" type="button" aria-label="Previous photo"
+          >‹</button
+        >
         <div class="lightbox-stage">
-          {galleryImages.map((img, i) => (
-            <figure class="lightbox-slide" data-slide={i} hidden>
-              <Image src={img.src} alt={img.alt} widths={[800, 1200]} sizes="90vw" />
-              <figcaption>{img.alt}</figcaption>
-            </figure>
-          ))}
+          {
+            galleryImages.map((img, i) => (
+              <figure class="lightbox-slide" data-slide={i} hidden>
+                <Image
+                  src={img.src}
+                  alt={img.alt}
+                  widths={[800, 1200]}
+                  sizes="90vw"
+                />
+                <figcaption>{img.alt}</figcaption>
+              </figure>
+            ))
+          }
         </div>
-        <button class="lightbox-next" type="button" aria-label="Next photo">›</button>
+        <button class="lightbox-next" type="button" aria-label="Next photo"
+          >›</button
+        >
       </dialog>
     </section>
 
@@ -218,21 +300,28 @@ const reviews = [
     <section class="reviews" id="reviews">
       <div class="container">
         <div data-reveal>
-          <SectionHeader
-            eyebrow="What People Say"
-            title="The talk of the N3"
-          />
+          <SectionHeader eyebrow="Reviews" title="What people say" />
         </div>
         <div class="reviews-grid" data-reveal-group>
-          {reviews.map((review) => (
-            <ReviewCard quote={review.quote} source={review.source} />
-          ))}
+          {
+            reviews.map((review) => (
+              <ReviewCard quote={review.quote} source={review.source} />
+            ))
+          }
         </div>
         <p class="reviews-link">
           <a
-            href="https://www.tripadvisor.ie/Search?q=Lisgrey%20House%20Virginia"
+            href="https://www.tripadvisor.ie/Restaurant_Review-g551477-d1987044-Reviews-Lisgrey_House-Virginia_County_Cavan.html"
             rel="noopener"
-          >Read more reviews on Tripadvisor →</a>
+            target="_blank">Read more reviews on Tripadvisor (200+) →</a
+          >
+        </p>
+        <p class="reviews-link">
+          <a
+            href="https://www.google.com/search?sca_esv=2ec4f8cad967503a&sxsrf=APpeQnvOlCAsyvx1n88B66_A65_n9j6t4Q:1783965696916&q=lisgrey+house+virginia+cavan&si=APenkKm7iecQ4G6P-TsbSMFKIQtv3EFIqRAFw-i8uEbk55Z-_2LM5q4HN5pgPRmAKz2FaLWxDoPanaaB1oovKy0-fyj7sZ8RsX0NTVBCR6KXZT6kovzl1II%3D&uds=AJ5uw19FrQxcBe3rTzsyOBir7UTosLIKFiJsrLfMXPtrlXgpH21GXwHsZ-ti7XSAO2VwVc3dKuZtMbPat-VRiGIfMqUaU_0TjiiLvnGjCmQ18exzsmc0nIXZJWrNEwaqQrZ2Ktnd71PM&sa=X&ved=2ahUKEwjJxZ-NntCVAxVuUEEAHWTXKbYQ3PALegQIGRAE&biw=2003&bih=1044&dpr=1.25"
+            rel="noopener"
+            target="_blank">Read more reviews on Google (250+) →</a
+          >
         </p>
       </div>
     </section>
@@ -241,14 +330,17 @@ const reviews = [
     <section class="find-us" id="find-us">
       <div class="container">
         <div data-reveal>
-          <SectionHeader eyebrow="Find Us" title="On the N3, with plenty of free parking" />
+          <SectionHeader
+            eyebrow="Find Us"
+            title="On the N3, with plenty of free parking"
+          />
         </div>
         <div class="find-grid">
           <div class="find-details" data-reveal>
             <div class="n3-callout">
               <p>
-                <strong>Right on the N3 Dublin–Cavan road</strong> at Lisgrey
-                Cross, Virginia. Pull in, park for free, and eat well.
+                <strong>We are located right on the N3 Dublin–Cavan road</strong
+                > at Lisgrey, Virginia. Pull in, park for free, and eat well.
               </p>
             </div>
 
@@ -257,11 +349,11 @@ const reviews = [
               <tbody>
                 <tr>
                   <th scope="row">Lunch</th>
-                  <td>Daily, 12:00pm – 4:00pm</td>
+                  <td>Mon–Sat 12.30pm – 3.30/4.00pm · Sun 12.30pm – 4.00pm</td>
                 </tr>
                 <tr>
                   <th scope="row">À la Carte</th>
-                  <td>Daily, 4:30pm – 9:30pm</td>
+                  <td>Mon–Sat 3.00/3.30pm – 10.00pm · Sun 4.45pm – 10.00pm</td>
                 </tr>
                 <tr>
                   <th scope="row">Bar</th>
@@ -277,11 +369,13 @@ const reviews = [
               </li>
               <li>
                 <span class="contact-label">Email</span>
-                <a href="mailto:lisgreyhouse@gmail.com">lisgreyhouse@gmail.com</a>
+                <a href="mailto:lisgreyhouse@gmail.com"
+                  >lisgreyhouse@gmail.com</a
+                >
               </li>
               <li>
                 <span class="contact-label">Address</span>
-                <span>Lisgrey Cross, Virginia, Co. Cavan</span>
+                <span>Lisgrey, Virginia, Co. Cavan A82 N2T5</span>
               </li>
             </ul>
 
@@ -300,8 +394,7 @@ const reviews = [
               title="Map showing Lisgrey House, Virginia, Co. Cavan"
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
-              allowfullscreen
-            ></iframe>
+              allowfullscreen></iframe>
           </div>
         </div>
       </div>
@@ -313,14 +406,14 @@ const reviews = [
 </Layout>
 
 <script>
-  import { animate, inView, stagger } from 'motion';
+  import { animate, inView, stagger, scroll } from "motion";
 
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const rise = [0.22, 0.8, 0.3, 1] as const;
 
   /* ---------- Lightbox: plain <dialog>, animated with Motion ---------- */
-  const dialog = document.querySelector('.lightbox') as HTMLDialogElement;
-  const slides = [...dialog.querySelectorAll<HTMLElement>('.lightbox-slide')];
+  const dialog = document.querySelector(".lightbox") as HTMLDialogElement;
+  const slides = [...dialog.querySelectorAll<HTMLElement>(".lightbox-slide")];
   let current = 0;
 
   function show(index: number) {
@@ -329,72 +422,201 @@ const reviews = [
       slide.hidden = i !== current;
     });
     if (!reduced) {
-      animate(slides[current], { opacity: [0, 1], scale: [0.97, 1] }, { duration: 0.25, ease: 'easeOut' });
+      animate(
+        slides[current],
+        { opacity: [0, 1], scale: [0.97, 1] },
+        { duration: 0.25, ease: "easeOut" },
+      );
     }
   }
 
-  document.querySelectorAll<HTMLButtonElement>('.gallery-item').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      show(Number(btn.dataset.lightboxIndex));
-      dialog.showModal();
+  document
+    .querySelectorAll<HTMLButtonElement>(".gallery-item")
+    .forEach((btn) => {
+      btn.addEventListener("click", () => {
+        show(Number(btn.dataset.lightboxIndex));
+        dialog.showModal();
+      });
     });
+
+  dialog
+    .querySelector(".lightbox-close")!
+    .addEventListener("click", () => dialog.close());
+  dialog
+    .querySelector(".lightbox-prev")!
+    .addEventListener("click", () => show(current - 1));
+  dialog
+    .querySelector(".lightbox-next")!
+    .addEventListener("click", () => show(current + 1));
+
+  dialog.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") show(current - 1);
+    if (e.key === "ArrowRight") show(current + 1);
   });
 
-  dialog.querySelector('.lightbox-close')!.addEventListener('click', () => dialog.close());
-  dialog.querySelector('.lightbox-prev')!.addEventListener('click', () => show(current - 1));
-  dialog.querySelector('.lightbox-next')!.addEventListener('click', () => show(current + 1));
-
-  dialog.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') show(current - 1);
-    if (e.key === 'ArrowRight') show(current + 1);
-  });
-
-  dialog.addEventListener('click', (e) => {
+  dialog.addEventListener("click", (e) => {
     if (e.target === dialog) dialog.close();
   });
 
+  /* ---------- Menu tabs: one board at a time ---------- */
+  const menuTabs = [
+    ...document.querySelectorAll<HTMLButtonElement>(".menu-tab"),
+  ];
+
+  function selectMenu(id: string) {
+    menuTabs.forEach((tab) => {
+      const active = tab.dataset.menuTab === id;
+      tab.setAttribute("aria-selected", String(active));
+      const board = document.getElementById(`menu-${tab.dataset.menuTab}`);
+      if (board) board.hidden = !active;
+    });
+    const shown = document.getElementById(`menu-${id}`);
+    if (shown && !reduced) {
+      animate(
+        shown,
+        { opacity: [0, 1], y: [12, 0] },
+        { duration: 0.35, ease: "easeOut" },
+      );
+    }
+  }
+
+  menuTabs.forEach((tab) => {
+    tab.addEventListener("click", () => selectMenu(tab.dataset.menuTab!));
+  });
+
+  // Without JS both boards render stacked; with it, start on the first tab.
+  if (menuTabs.length) {
+    menuTabs.forEach((tab) => {
+      const board = document.getElementById(`menu-${tab.dataset.menuTab}`);
+      if (board) board.hidden = tab.getAttribute("aria-selected") !== "true";
+    });
+  }
+
   /* ---------- Motion choreography ---------- */
   if (!reduced) {
-    // Hero: one orchestrated entrance. Slow settle on the photo,
-    // staggered rise on the text.
-    animate('.hero-img', { scale: [1.07, 1] }, { duration: 2.4, ease: rise });
+    // Hero entrance: the slate settles into place while the text rises.
     animate(
-      '[data-hero]',
+      ".slate-disc",
+      { scale: [1.08, 1], rotate: [-5, 0], opacity: [0, 1] },
+      { duration: 1.6, ease: rise },
+    );
+    animate(
+      "[data-hero]",
       { opacity: [0, 1], y: [26, 0] },
-      { delay: stagger(0.11, { startDelay: 0.1 }), duration: 0.8, ease: rise }
+      { delay: stagger(0.11, { startDelay: 0.1 }), duration: 0.8, ease: rise },
     );
 
+    // Hero depth: each layer is pinned to scroll progress and moves at its
+    // own rate, so the scene pulls apart as you leave it. Transform/opacity
+    // only, all GPU-composited.
+    const hero = document.querySelector<HTMLElement>(".hero");
+    if (hero) {
+      const offset: ["start start", "end start"] = ["start start", "end start"];
+      const range = { target: hero, offset };
+      scroll(
+        animate(".hero-backdrop-img", { y: [0, 90] }, { ease: "linear" }),
+        range,
+      );
+      scroll(
+        animate(
+          ".hero-copy",
+          { y: [0, -110], opacity: [1, 0] },
+          { ease: "linear" },
+        ),
+        range,
+      );
+      scroll(
+        animate(
+          ".hero-scene",
+          { y: [0, -60], rotate: [0, -4] },
+          { ease: "linear" },
+        ),
+        range,
+      );
+      scroll(
+        animate(
+          ".hero-steam",
+          { y: [0, -140], opacity: [1, 0] },
+          { ease: "linear" },
+        ),
+        range,
+      );
+    }
+
+    // Slate tilt: desktop pointers only, eased toward the cursor.
+    const tilt = document.querySelector<HTMLElement>(".slate-tilt");
+    if (hero && tilt && window.matchMedia("(pointer: fine)").matches) {
+      let targetX = 0;
+      let targetY = 0;
+      let currentX = 0;
+      let currentY = 0;
+      let frame = 0;
+
+      const settle = () => {
+        currentX += (targetX - currentX) * 0.08;
+        currentY += (targetY - currentY) * 0.08;
+        tilt.style.transform = `rotateX(${currentY.toFixed(2)}deg) rotateY(${currentX.toFixed(2)}deg)`;
+        if (
+          Math.abs(targetX - currentX) > 0.02 ||
+          Math.abs(targetY - currentY) > 0.02
+        ) {
+          frame = requestAnimationFrame(settle);
+        } else {
+          frame = 0;
+        }
+      };
+
+      hero.addEventListener("pointermove", (e) => {
+        const rect = hero.getBoundingClientRect();
+        targetX = ((e.clientX - rect.left) / rect.width - 0.5) * 9;
+        targetY = ((e.clientY - rect.top) / rect.height - 0.5) * -9;
+        if (!frame) frame = requestAnimationFrame(settle);
+      });
+
+      hero.addEventListener("pointerleave", () => {
+        targetX = 0;
+        targetY = 0;
+        if (!frame) frame = requestAnimationFrame(settle);
+      });
+    }
+
     // Scroll reveals: single elements rise into place.
-    document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
-      el.style.opacity = '0';
+    document.querySelectorAll<HTMLElement>("[data-reveal]").forEach((el) => {
+      el.style.opacity = "0";
       inView(
         el,
         () => {
-          animate(el, { opacity: [0, 1], y: [26, 0] }, { duration: 0.7, ease: rise });
+          animate(
+            el,
+            { opacity: [0, 1], y: [26, 0] },
+            { duration: 0.7, ease: rise },
+          );
         },
-        { amount: 0.2 }
+        { amount: 0.2 },
       );
     });
 
     // Grouped reveals: children stagger in (gallery tiles, boards, cards, stats).
-    document.querySelectorAll<HTMLElement>('[data-reveal-group]').forEach((group) => {
-      const items = [...group.children] as HTMLElement[];
-      items.forEach((item) => (item.style.opacity = '0'));
-      inView(
-        group,
-        () => {
-          animate(
-            items,
-            { opacity: [0, 1], y: [22, 0] },
-            { delay: stagger(0.08), duration: 0.6, ease: rise }
-          );
-        },
-        { amount: 0.15 }
-      );
-    });
+    document
+      .querySelectorAll<HTMLElement>("[data-reveal-group]")
+      .forEach((group) => {
+        const items = [...group.children] as HTMLElement[];
+        items.forEach((item) => (item.style.opacity = "0"));
+        inView(
+          group,
+          () => {
+            animate(
+              items,
+              { opacity: [0, 1], y: [22, 0] },
+              { delay: stagger(0.08), duration: 0.6, ease: rise },
+            );
+          },
+          { amount: 0.15 },
+        );
+      });
 
     // Counters: the story stats count up when they enter view.
-    document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
+    document.querySelectorAll<HTMLElement>("[data-count]").forEach((el) => {
       const target = parseFloat(el.dataset.count!);
       const decimals = Number(el.dataset.decimals ?? 0);
       inView(
@@ -408,7 +630,7 @@ const reviews = [
             },
           });
         },
-        { amount: 0.6 }
+        { amount: 0.6 },
       );
     });
   }
@@ -444,12 +666,20 @@ const reviews = [
   }
 
   /* ---------- Hero ---------- */
-  /* Dark-roast ground with a faint grain; the photo hangs in an arched
-     brass frame like the mirrors and stained glass in the lounge. */
+  /* A layered dusk scene: the building recedes into the dark-roast ground,
+     the hot slate floats in front, steam and embers rise off it. Layers sit
+     on their own compositor planes so scroll parallax stays cheap. */
   .hero {
     position: relative;
+    display: grid;
+    align-items: center;
+    min-height: clamp(34rem, 94svh, 52rem);
     background:
-      radial-gradient(110% 70% at 50% 0%, rgba(199, 154, 75, 0.1), transparent 60%),
+      radial-gradient(
+        110% 70% at 50% 0%,
+        rgba(199, 154, 75, 0.1),
+        transparent 60%
+      ),
       repeating-linear-gradient(
         0deg,
         rgba(243, 237, 225, 0.014) 0 2px,
@@ -460,22 +690,49 @@ const reviews = [
     overflow: hidden;
   }
 
-  /* Soft brass lamp-glow behind the frame */
+  /* Soft brass lamp-glow behind the slate */
   .hero::before {
-    content: '';
+    content: "";
     position: absolute;
     right: -10%;
     top: 15%;
     width: 40rem;
     height: 40rem;
-    background: radial-gradient(circle, rgba(199, 154, 75, 0.12), transparent 60%);
+    background: radial-gradient(
+      circle,
+      rgba(199, 154, 75, 0.12),
+      transparent 60%
+    );
     pointer-events: none;
+  }
+
+  /* The building at dusk, sunk into the ground like a memory of the place.
+     Masked so it melts into the dark roast; slowest layer on scroll. */
+  .hero-backdrop {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .hero-backdrop :global(.hero-backdrop-img) {
+    width: 100%;
+    height: 115%;
+    object-fit: cover;
+    object-position: 60% 38%;
+    opacity: 0.22;
+    mask-image: radial-gradient(115% 90% at 55% 32%, #000 25%, transparent 76%);
+    -webkit-mask-image: radial-gradient(
+      115% 90% at 55% 32%,
+      #000 25%,
+      transparent 76%
+    );
+    will-change: transform;
   }
 
   .hero-grid {
     position: relative;
     display: grid;
-    gap: 3rem;
+    gap: 3.5rem;
     align-items: center;
   }
 
@@ -518,31 +775,227 @@ const reviews = [
     margin-top: 2rem;
   }
 
-  .hero-frame {
+  /* ---------- The slate scene ---------- */
+  .hero-scene {
     position: relative;
     justify-self: center;
-    width: min(100%, 24rem);
-    padding: 0.7rem;
-    border: 1px solid rgba(199, 154, 75, 0.55);
-    border-radius: 999px 999px 16px 16px;
-    background: linear-gradient(180deg, rgba(199, 154, 75, 0.12), rgba(199, 154, 75, 0.03));
+    width: min(88%, 23rem);
+    perspective: 900px;
+    will-change: transform;
+  }
+
+  /* Heat haze pooling under the slate: the brick-red glow of a hot stone */
+  .hero-heat {
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    bottom: -7%;
+    height: 34%;
+    background: radial-gradient(
+      55% 65% at 50% 100%,
+      rgba(143, 64, 48, 0.55),
+      transparent 70%
+    );
+    filter: blur(20px);
+    animation: heat-breathe 3.8s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes heat-breathe {
+    0%,
+    100% {
+      opacity: 0.7;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.06);
+    }
+  }
+
+  .slate-tilt {
+    position: relative;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+
+  /* The slate itself: a round stone with a brass rim light, the dish
+     photographed from above filling it edge to edge. */
+  .slate-disc {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    padding: 4.5%;
+    background: radial-gradient(
+      120% 120% at 30% 18%,
+      #4a4136 0%,
+      #2a231b 55%,
+      #191510 100%
+    );
     box-shadow:
-      0 30px 70px rgba(10, 7, 4, 0.55),
-      inset 0 1px 0 rgba(226, 194, 133, 0.25);
+      0 45px 90px rgba(10, 7, 4, 0.65),
+      0 14px 30px rgba(10, 7, 4, 0.5),
+      inset 0 2px 3px rgba(243, 237, 225, 0.16),
+      inset 0 -4px 10px rgba(0, 0, 0, 0.6);
   }
 
-  .hero-window {
-    overflow: hidden;
-    border-radius: 999px 999px 10px 10px;
-    border: 3px solid rgba(199, 154, 75, 0.75);
-    aspect-ratio: 4 / 5;
-  }
-
-  .hero-window :global(.hero-img) {
+  .slate-disc :global(.slate-dish) {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 62% 60%;
+    border-radius: 50%;
+    box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.4);
+  }
+
+  .slate-rim {
+    position: absolute;
+    inset: 1.8%;
+    border-radius: 50%;
+    border: 1px solid rgba(199, 154, 75, 0.55);
+    box-shadow: 0 0 22px rgba(199, 154, 75, 0.18);
+    pointer-events: none;
+  }
+
+  /* Steam wisps rising off the dish, echoing the menu boards */
+  .hero-steam {
+    position: absolute;
+    top: -14%;
+    left: 16%;
+    right: 16%;
+    height: 42%;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+
+  .hero-wisp {
+    position: absolute;
+    bottom: 0;
+    width: 16px;
+    height: 74px;
+    border-radius: 50%;
+    background: rgba(243, 237, 225, 0.4);
+    filter: blur(13px);
+    opacity: 0;
+    animation: hero-steam-rise 4.6s ease-in-out infinite;
+  }
+
+  .hero-wisp:nth-child(1) {
+    left: 18%;
+  }
+
+  .hero-wisp:nth-child(2) {
+    left: 48%;
+    animation-delay: 1.5s;
+    animation-duration: 5.4s;
+  }
+
+  .hero-wisp:nth-child(3) {
+    left: 74%;
+    animation-delay: 2.8s;
+    animation-duration: 5s;
+  }
+
+  @keyframes hero-steam-rise {
+    0% {
+      opacity: 0;
+      transform: translateY(26px) scaleY(0.7);
+    }
+    30% {
+      opacity: 0.5;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-90px) translateX(12px) scaleY(1.5);
+    }
+  }
+
+  /* Embers: tiny brass sparks lifting off the hot stone */
+  .hero-embers {
+    position: absolute;
+    inset: -10% 0 0;
+    pointer-events: none;
+  }
+
+  .hero-ember {
+    position: absolute;
+    bottom: 30%;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--brass-soft);
+    box-shadow: 0 0 8px 1px rgba(226, 194, 133, 0.7);
+    opacity: 0;
+    animation: ember-float 5s ease-out infinite;
+  }
+
+  .hero-ember:nth-child(1) {
+    left: 12%;
+    animation-delay: 0.2s;
+    --dx: 14px;
+  }
+  .hero-ember:nth-child(2) {
+    left: 26%;
+    animation-delay: 2.1s;
+    --dx: -10px;
+    animation-duration: 5.8s;
+  }
+  .hero-ember:nth-child(3) {
+    left: 40%;
+    animation-delay: 3.4s;
+    --dx: 8px;
+    animation-duration: 4.4s;
+  }
+  .hero-ember:nth-child(4) {
+    left: 55%;
+    animation-delay: 1.2s;
+    --dx: -16px;
+  }
+  .hero-ember:nth-child(5) {
+    left: 68%;
+    animation-delay: 4.3s;
+    --dx: 12px;
+    animation-duration: 5.5s;
+  }
+  .hero-ember:nth-child(6) {
+    left: 80%;
+    animation-delay: 0.8s;
+    --dx: -8px;
+    animation-duration: 4.8s;
+  }
+  .hero-ember:nth-child(7) {
+    left: 90%;
+    animation-delay: 2.9s;
+    --dx: 10px;
+  }
+  .hero-ember:nth-child(8) {
+    left: 6%;
+    animation-delay: 5s;
+    --dx: -12px;
+    animation-duration: 6.2s;
+  }
+
+  @keyframes ember-float {
+    0% {
+      opacity: 0;
+      transform: translate(0, 0) scale(1);
+    }
+    15% {
+      opacity: 0.9;
+    }
+    100% {
+      opacity: 0;
+      transform: translate(var(--dx, 10px), -240px) scale(0.4);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-wisp,
+    .hero-ember {
+      display: none;
+    }
+    .hero-heat {
+      animation: none;
+    }
   }
 
   .hero-plaque {
@@ -559,10 +1012,6 @@ const reviews = [
     border-radius: 3px;
     box-shadow: 0 4px 14px rgba(10, 7, 4, 0.5);
     white-space: nowrap;
-  }
-
-  .wide-only {
-    display: none;
   }
 
   /* ---------- Heritage ticker ---------- */
@@ -719,18 +1168,29 @@ const reviews = [
     margin: -1rem 0 2.5rem;
   }
 
-  .menu-jump a {
+  .menu-tab {
+    font-family: var(--font-body);
     color: var(--brass-soft);
+    background: none;
+    cursor: pointer;
     font-weight: 700;
-    text-decoration: none;
     border: 1.5px solid rgba(199, 154, 75, 0.5);
     border-radius: 999px;
     padding: 0.5rem 1.4rem;
     font-size: 0.95rem;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
   }
 
-  .menu-jump a:hover {
+  .menu-tab:hover {
     background: rgba(199, 154, 75, 0.12);
+  }
+
+  .menu-tab[aria-selected="true"] {
+    background: var(--brass);
+    border-color: var(--brass);
+    color: var(--char);
   }
 
   .boards {
@@ -774,7 +1234,7 @@ const reviews = [
 
   /* Brass frame that draws attention on hover */
   .gallery-item::after {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     border: 2px solid transparent;
@@ -791,7 +1251,9 @@ const reviews = [
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.35s ease, opacity 0.35s ease;
+    transition:
+      transform 0.35s ease,
+      opacity 0.35s ease;
   }
 
   .gallery-item:hover img {
@@ -805,6 +1267,9 @@ const reviews = [
     background: transparent;
     max-width: min(92vw, 64rem);
     width: 100%;
+    /* The global `* { margin: 0 }` reset wipes the UA's `margin: auto`
+       that centres a <dialog>; restore it or the box pins top-left. */
+    margin: auto;
   }
 
   .lightbox::backdrop {
@@ -873,7 +1338,11 @@ const reviews = [
   /* ---------- Reviews ---------- */
   .reviews {
     background:
-      radial-gradient(90% 70% at 50% 100%, rgba(154, 107, 63, 0.14), transparent),
+      radial-gradient(
+        90% 70% at 50% 100%,
+        rgba(154, 107, 63, 0.14),
+        transparent
+      ),
       var(--toffee);
   }
 
@@ -982,12 +1451,15 @@ const reviews = [
     display: block;
   }
 
+  .line-break {
+    border: 0;
+    height: 1.5px;
+    background: rgb(82, 53, 1);
+    margin: clamp(1rem, 3vw, 0.5rem) auto;
+  }
+
   /* ---------- Breakpoints ---------- */
   @media (min-width: 768px) {
-    .wide-only {
-      display: inline;
-    }
-
     .story-grid {
       grid-template-columns: 5fr 6fr;
     }
@@ -1017,21 +1489,27 @@ const reviews = [
     }
   }
 
-  @media (min-width: 1024px) {
-    .boards {
-      grid-template-columns: 1fr 1fr;
-      align-items: start;
-      gap: 2rem;
-    }
-  }
-
   @media (min-width: 900px) {
     .hero-grid {
       grid-template-columns: 1.1fr 0.9fr;
       gap: 4rem;
     }
 
-    .hero-frame {
+    /* Editorial left-aligned copy against the floating slate */
+    .hero-copy {
+      text-align: left;
+    }
+
+    .hero-copy h1,
+    .hero-copy .hero-sub {
+      margin-inline: 0;
+    }
+
+    .hero-ctas {
+      justify-content: flex-start;
+    }
+
+    .hero-scene {
       width: min(100%, 26rem);
     }
 

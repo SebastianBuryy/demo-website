@@ -1,6 +1,6 @@
 ---
-import { getImage } from 'astro:assets';
-import exterior from '../assets/images/exterior.png';
+import { getImage } from "astro:assets";
+import exterior from "../assets/images/exterior.png";
 
 interface Props {
   title: string;
@@ -9,46 +9,53 @@ interface Props {
 
 const { title, description } = Astro.props;
 
-const ogImage = await getImage({ src: exterior, width: 1200, format: 'jpeg' });
+const ogImage = await getImage({ src: exterior, width: 1200, format: "jpeg" });
 const ogImageUrl = new URL(ogImage.src, Astro.site ?? Astro.url.origin);
 
 const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'Restaurant',
-  name: 'Lisgrey House Bar & Restaurant',
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  name: "Lisgrey House Bar & Restaurant",
   image: ogImageUrl.href,
-  telephone: '+353498547161',
-  email: 'lisgreyhouse@gmail.com',
-  priceRange: '€€',
-  servesCuisine: 'Irish',
+  telephone: "+353498547161",
+  email: "lisgreyhouse@gmail.com",
+  priceRange: "€€",
+  servesCuisine: "Irish",
   address: {
-    '@type': 'PostalAddress',
-    streetAddress: 'Lisgrey Cross, N3',
-    addressLocality: 'Virginia',
-    addressRegion: 'Co. Cavan',
-    addressCountry: 'IE',
+    "@type": "PostalAddress",
+    streetAddress: "Lisgrey Cross, N3",
+    addressLocality: "Virginia",
+    addressRegion: "Co. Cavan",
+    addressCountry: "IE",
   },
   geo: {
-    '@type': 'GeoCoordinates',
+    "@type": "GeoCoordinates",
     latitude: 53.8231,
     longitude: -7.0625,
   },
-  foundingDate: '1979',
+  foundingDate: "1979",
   openingHoursSpecification: [
     {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-      opens: '10:00',
-      closes: '21:30',
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+      ],
+      opens: "10:00",
+      closes: "21:30",
     },
     {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: 'Sunday',
-      opens: '12:00',
-      closes: '21:30',
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: "Sunday",
+      opens: "12:00",
+      closes: "21:30",
     },
   ],
-  acceptsReservations: 'True',
+  acceptsReservations: "True",
 };
 ---
 
@@ -82,9 +89,9 @@ const schema = {
 <style is:global>
   :root {
     /* Palette drawn from the building itself */
-    --slate: #2e3a42; /* the roof, and the steak slates */
-    --slate-deep: #263037;
-    --char: #1b2126; /* dusk-dark ground */
+    --slate: #423a31; /* warm basalt: the steak slates by lamplight */
+    --slate-deep: #362f27;
+    --char: #211b15; /* dusk-dark ground, warm charcoal */
     --brick: #7a362a; /* the red-brick facade */
     --brick-bright: #8f4030;
     --brass: #c79a4b; /* the chandeliers and lit windows */
@@ -92,6 +99,7 @@ const schema = {
     --cream: #f3ede1; /* the damask pub walls */
     --cream-deep: #e8dfcc;
     --oak: #9a6b3f; /* the floors and the bar */
+    --oak-bright: #b07c4e;
     --espresso: #241a13; /* dark roast brown, hero ground */
     --walnut: #33261c; /* mid brown for gradients */
     --latte: #ece0cb; /* warm brown-tinted light section */
@@ -99,8 +107,8 @@ const schema = {
     --ink: #2b251d; /* text on cream */
     --chalk: rgba(243, 237, 225, 0.94); /* text on slate */
 
-    --font-display: 'Bevan', 'Georgia', serif;
-    --font-body: 'Karla', 'Segoe UI', system-ui, sans-serif;
+    --font-display: "Bevan", "Georgia", serif;
+    --font-body: "Karla", "Segoe UI", system-ui, sans-serif;
 
     --measure: 62ch;
     --radius: 6px;
@@ -168,18 +176,20 @@ const schema = {
     font-size: 1rem;
     letter-spacing: 0.02em;
     text-decoration: none;
-    transition: background-color 0.2s ease, transform 0.2s ease;
+    transition:
+      background-color 0.2s ease,
+      transform 0.2s ease;
   }
 
   .btn-brick {
     position: relative;
     overflow: hidden;
-    background: var(--brick);
+    background: var(--oak);
     color: var(--cream);
   }
 
   .btn-brick::after {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     background: linear-gradient(
@@ -194,7 +204,7 @@ const schema = {
   }
 
   .btn-brick:hover {
-    background: var(--brick-bright);
+    background: var(--oak-bright);
   }
 
   .btn-brick:hover::after {

@@ -13,8 +13,10 @@ const { menu } = Astro.props;
   <header class="board-header">
     <h3 id={`menu-${menu.id}-title`}>{menu.title}</h3>
     <p class="hours">{menu.hours}</p>
+    {menu.note && <p class="board-note">{menu.note}</p>}
   </header>
 
+  <div class="board-columns">
   {menu.sections.map((section) => (
     <section class:list={['board-section', { signature: section.signature }]}>
       {section.signature && (
@@ -34,8 +36,14 @@ const { menu } = Astro.props;
           <li class="dish">
             <div class="dish-line">
               <span class="dish-name">{item.name}</span>
-              <span class="dish-dots" aria-hidden="true"></span>
-              <span class="dish-price">{euro(item.price)}</span>
+              {(item.priceText || item.price != null) && (
+                <>
+                  <span class="dish-dots" aria-hidden="true"></span>
+                  <span class="dish-price">
+                    {item.priceText ?? euro(item.price!)}
+                  </span>
+                </>
+              )}
             </div>
             {item.description && <p class="dish-desc">{item.description}</p>}
           </li>
@@ -43,6 +51,7 @@ const { menu } = Astro.props;
       </ul>
     </section>
   ))}
+  </div>
 </article>
 
 <style>
@@ -59,12 +68,12 @@ const { menu } = Astro.props;
         transparent 2px,
         transparent 9px
       ),
-      linear-gradient(160deg, var(--slate) 0%, var(--slate-deep) 60%, #212a30 100%);
+      linear-gradient(160deg, var(--slate) 0%, var(--slate-deep) 60%, #2b241d 100%);
     border: 1px solid rgba(243, 237, 225, 0.12);
     border-radius: 10px;
     box-shadow:
       inset 0 1px 0 rgba(243, 237, 225, 0.08),
-      0 12px 32px rgba(27, 33, 38, 0.45);
+      0 12px 32px rgba(32, 25, 18, 0.45);
     padding: clamp(1.5rem, 4vw, 2.75rem);
     color: var(--chalk);
     scroll-margin-top: 5.5rem;
@@ -91,8 +100,35 @@ const { menu } = Astro.props;
     color: rgba(243, 237, 225, 0.65);
   }
 
-  .board-section + .board-section {
-    margin-top: 2.25rem;
+  .board-note {
+    margin: 0.9rem auto 0;
+    max-width: 46ch;
+    font-style: italic;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: rgba(243, 237, 225, 0.75);
+  }
+
+  .board-section {
+    margin-bottom: 2.25rem;
+  }
+
+  .board-section:last-child {
+    margin-bottom: 0;
+  }
+
+  /* On wide screens the sections flow into two columns, so a long menu
+     (the à la carte) takes roughly half the height. Sections never split
+     across columns, keeping each heading with its dishes. */
+  @media (min-width: 900px) {
+    .board-columns {
+      columns: 2;
+      column-gap: 3rem;
+    }
+
+    .board-section {
+      break-inside: avoid;
+    }
   }
 
   /* The signature section gets its own hot slate: brass edge, ember glow,

@@ -1,9 +1,12 @@
 ---
 const year = new Date().getFullYear();
+import { Image } from "astro:assets";
+import facebookLogo from "../assets/images/facebook-logo.png";
+import tripadvisorLogo from "../assets/images/TripAdvisor.png";
 ---
 
 <footer class="site-footer">
-  <div class="tartan" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
   <div class="container footer-grid">
     <div class="footer-brand">
       <p class="footer-name">Lisgrey House</p>
@@ -27,11 +30,32 @@ const year = new Date().getFullYear();
       <p class="footer-heading">Get in Touch</p>
       <ul class="footer-list">
         <li><a href="tel:+353498547161">(049) 854 7161</a></li>
-        <li><a href="mailto:lisgreyhouse@gmail.com">lisgreyhouse@gmail.com</a></li>
         <li>
-          <a href="https://www.facebook.com/search/top?q=lisgrey%20house" rel="noopener">
-            Find us on Facebook
+          <a href="mailto:lisgreyhouse@gmail.com">lisgreyhouse@gmail.com</a>
+        </li>
+        <li class="link-text-group">
+          <a
+            class="social-link"
+            href="https://www.facebook.com/p/Lisgrey-House-100057580962585/"
+            rel="noopener"
+            target="_blank"
+            aria-label="Visit our Facebook page"
+          >
+            <Image src={facebookLogo} alt="" width={80} height={80} />
           </a>
+          <p>Follow us on Facebook</p>
+        </li>
+        <li class="link-text-group">
+          <a
+            class="social-link social-tripadvisor"
+            href="https://www.tripadvisor.ie/Restaurant_Review-g551477-d1987044-Reviews-Lisgrey_House-Virginia_County_Cavan.html"
+            rel="noopener"
+            target="_blank"
+            aria-label="Visit our Tripadvisor page"
+          >
+            <Image src={tripadvisorLogo} alt="" width={80} height={80} />
+          </a>
+          <p>Read our Tripadvisor reviews</p>
         </li>
       </ul>
     </div>
@@ -52,21 +76,15 @@ const year = new Date().getFullYear();
   }
 
   /* A nod to the tartan chairs in the lounge */
-  .tartan {
+  .glow {
     height: 10px;
     margin-bottom: 3rem;
-    background:
-      repeating-linear-gradient(
-        90deg,
-        rgba(199, 154, 75, 0.85) 0 2px,
-        transparent 2px 26px
-      ),
-      repeating-linear-gradient(
-        0deg,
-        rgba(243, 237, 225, 0.22) 0 1px,
-        transparent 1px 5px
-      ),
-      repeating-linear-gradient(90deg, #46555f 0 13px, #39454d 13px 26px);
+    background: linear-gradient(
+      to right,
+      rgba(199, 154, 75, 0.2),
+      rgba(199, 154, 75, 0.05) 50%,
+      rgba(199, 154, 75, 0.2)
+    );
   }
 
   .footer-grid {
@@ -125,6 +143,42 @@ const year = new Date().getFullYear();
     padding-top: 1.5rem;
     font-size: 0.82rem;
     color: rgba(243, 237, 225, 0.55);
+  }
+
+  .link-text-group {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem;
+  }
+
+  .social-link {
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    padding: 0 !important;
+    border-radius: 50%;
+    overflow: hidden;
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .social-link img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .social-tripadvisor img {
+    transform: scale(1.23);
+  }
+
+  .social-link:hover {
+    transform: scale(1.12);
+    box-shadow: 0 0 0 2px rgba(199, 154, 75, 0.55);
   }
 
   @media (min-width: 768px) {
